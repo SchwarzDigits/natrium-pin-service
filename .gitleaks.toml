@@ -1,0 +1,17 @@
+# Gitleaks configuration, picked up automatically by the central
+# compliance workflow (SchwarzDigits/oss-compliance).
+#
+# Extends the default rules and allowlists files that contain
+# deterministic test vectors and documentation examples (refund keys,
+# seeds, a test JWT). None of them are real credentials.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test vectors and documentation examples, no real secrets"
+paths = [
+  '''(^|/)testdata/''',
+  '''_test\.go$''',
+  '''^docs/protocol\.md$''',
+]
